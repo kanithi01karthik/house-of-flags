@@ -1,0 +1,11 @@
+node_modules/
+*.sqlite*
+.env
+.superpowers/
+house-of-flags.html
+.env.*
+*.log
+*.log.*
+logs/
+CHANGELOG*
+docs/

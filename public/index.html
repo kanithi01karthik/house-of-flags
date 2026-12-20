@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<meta name="theme-color" content="#120d20">
+<title>House of Flags · GDGC Winterfest</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div hidden id="sprites">
+  <img id="guest003" src="/art/guest003.png" alt="">
+  <img id="guest012" src="/art/guest012.png" alt="">
+  <img id="guest018" src="/art/guest018.png" alt="">
+  <img id="guest023" src="/art/guest023.png" alt="">
+  <img id="guest025" src="/art/guest025.png" alt="">
+  <img id="guest028" src="/art/guest028.png" alt="">
+  <img id="guest031" src="/art/guest031.png" alt="">
+  <img id="guest037" src="/art/guest037.png" alt="">
+  <img id="tiles" src="/art/tiles.png" alt="">
+  <img id="slots" src="/art/slots.png" alt="">
+  <img id="walker" src="/art/walker.png" alt="">
+  <img id="lights" src="/art/lights.png" alt="">
+  <img id="seven" src="/art/7.png" alt="">
+  <img id="cherry" src="/art/cherry.png" alt="">
+  <img id="lemon" src="/art/lemon.png" alt="">
+  <img id="bellSymbol" src="/art/bell.png" alt="">
+  <img id="grapes" src="/art/grapes.png" alt="">
+  <img id="bar" src="/art/bar1.png" alt="">
+</div>
+<main>
+  <h1 class="sr">House of Flags · GDGC Winterfest</h1>
+  <header>
+    <div id="brand"><b>♠</b> GDGC <span>/ WINTERFEST</span></div>
+    <div id="hud" hidden>
+      <strong title="Credits"><span class="coin">◆</span> <span id="balance"></span></strong>
+      <span id="tokens" aria-live="polite"></span>
+    </div>
+    <nav>
+      <button id="scores">Ranks</button>
+      <button id="sound" aria-pressed="false">♪ Off</button>
+      <button id="fullscreen" hidden aria-label="Fullscreen" aria-pressed="false" title="Fullscreen">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>
+      </button>
+      <button id="leave" hidden>Exit</button>
+    </nav>
+  </header>
+  <section id="floor" aria-label="Casino floor">
+    <canvas id="room" width="360" height="236" aria-label="Three casino machines and a blue-haired player"></canvas>
+    <button id="cab0" class="cab" disabled>Lucky 7</button>
+    <button id="cab1" class="cab" disabled>Double Down</button>
+    <button id="cab2" class="cab" disabled>The Vault</button>
+    <button id="stairs" class="spot" hidden>Choose a floor</button>
+    <button id="guest0" class="spot" hidden></button>
+    <button id="guest1" class="spot" hidden></button>
+    <button id="lowerStairs" class="spot" hidden></button>
+  </section>
+  <section id="entry">
+    <div><h2>Beat the house.</h2><p>Hack three machines. Collect four tokens.</p><p class="keys">Tab to choose · Enter to select</p></div>
+    <div class="actions"><button class="gold" id="practice" disabled>▶ Play practice</button><button id="ranked" disabled>Ranked play</button></div>
+  </section>
+  <section id="controls" hidden>
+    <div id="pad" hidden role="group" aria-label="Movement">
+      <button data-dir="arrowup" aria-label="Walk up">▲</button>
+      <button data-dir="arrowleft" aria-label="Walk left">◀</button>
+      <button data-dir="arrowright" aria-label="Walk right">▶</button>
+      <button data-dir="arrowdown" aria-label="Walk down">▼</button>
+    </div>
+    <div><b id="identity"></b><p id="tip">Move with WASD or arrows. Press E when it appears, or tap a machine on touchscreens.</p></div>
+    <div class="actions"><button id="reset" aria-haspopup="dialog" hidden>Reset</button><button id="motion" aria-label="Animations">Motion</button><button id="connect" class="gold">Connect</button></div>
+    <button id="action" class="gold" hidden disabled aria-label="Use nearby machine">A</button>
+  </section>
+  <p id="status" role="status"></p>
+  <details id="credits"><summary>Asset credits</summary>
+    <p><a href="https://gamebetweenthelines.com/">Jephed, Game Between The Lines</a> · Casino tiles, animated machines, lights and walking character</p>
+    <p><a href="https://public-void-interactive.itch.io/pixel-art-slots-symbols">Public Void Interactive</a> · Reel symbols, CC0 1.0</p>
+    <p><a href="https://godotshaders.com/shader/vhs-and-crt-monitor-effect/">VHS and CRT monitor effect by pend00</a> · CC0, adapted for WebGL with <a href="https://github.com/MrEliptik/godot_ui_components/blob/main/scenes/balatro/balatro.tscn">MrEliptik’s scene settings</a></p>
+    <p><a href="https://xorg.freedesktop.org/releases/individual/font/">X.Org cursor font</a> · Hand2 bitmap, recolored and mirrored</p>
+    <p><a href="https://kenney.nl/assets/kenney-fonts">KenPixel by Kenney</a> · CC0 1.0</p>
+    <p><a href="https://sources.debian.org/src/sound-theme-freedesktop/0.7.pristine-2/debian/copyright/#L834">Freedesktop Sound Theme · Bell and Complete</a> © Dr. Richard Boulanger et al. · <a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a> · Original recordings played at reduced volume.</p>
+  </details>
+</main>
+<dialog id="travel" class="conversation" aria-labelledby="travelTitle">
+  <h2 id="travelTitle">Where to?</h2>
+  <div class="choices">
+    <div id="destinations"></div>
+    <button data-close>Stay here</button>
+  </div>
+</dialog>
+<dialog id="chat" class="conversation" aria-labelledby="guestName" aria-describedby="line">
+  <div class="speech">
+    <div id="portrait" aria-hidden="true"></div>
+    <div>
+      <h2 id="guestName"></h2>
+      <small id="role"></small>
+      <p id="line" aria-live="polite" aria-atomic="true"></p>
+    </div>
+  </div>
+  <div class="choices">
+    <button id="another">Keep talking</button>
+    <button id="bye" data-close>Say goodbye</button>
+  </div>
+</dialog>
+<dialog id="account" aria-labelledby="accountTitle">
+  <button class="close" aria-label="Close account" data-close>×</button>
+  <small>GDGC WINTERFEST</small>
+  <h2 id="accountTitle">Ranked play</h2>
+  <section id="signin">
+    <p>Sign in to save across devices and compete for your faction.</p>
+    <div id="google"></div><p id="authNote"></p>
+  </section>
+  <form id="profile" hidden>
+    <label>Public alias<input id="alias" required minlength="3" maxlength="16" pattern="[A-Za-z0-9_]{3,16}" placeholder="Letters, digits or _" autocomplete="off"></label>
+    <fieldset><legend>Choose a faction</legend><div id="suits"></div></fieldset>
+    <p>Your choice is permanent. Every credit won or lost counts toward your faction’s net winnings.</p>
+    <button class="gold">Enter casino</button>
+  </form>
+  <p id="authError" role="alert"></p>
+</dialog>
+<dialog id="terminal" aria-labelledby="name">
+  <button id="back" aria-label="Return to floor">×</button>
+  <section class="machine" aria-label="Slot cabinet">
+    <canvas id="face" width="320" height="156" aria-hidden="true"></canvas>
+    <h2 id="name"></h2>
+    <div id="reels" role="img" aria-label="7, 7, cherry"><i></i><i></i><i></i></div>
+    <button id="lever"><span class="track"><canvas id="arm" width="22" height="68" aria-hidden="true"></canvas></span><span>Spin</span></button>
+    <div class="pay"><span id="wallet"></span><span id="cost"></span><span id="prize"></span></div>
+  </section>
+  <div id="handheld">
+    <div class="device-label"><small id="level"></small><span>GDGC / WINTERFEST</span></div>
+  <div class="screen">
+    <strong id="goal"></strong>
+    <div id="log" role="log" tabindex="0"></div>
+    <div id="payout" hidden><small>JACKPOT</small><h2 id="won"></h2><b id="stamp"></b><p id="reason"></p><button class="gold" id="collect">Back to floor</button></div>
+    <div id="tools"></div>
+    <form id="shell">
+      <label for="cmd">&gt;_</label>
+      <input id="cmd" aria-label="Terminal command" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" maxlength="100" enterkeyhint="send">
+      <button id="send">Run ↵</button>
+    </form>
+    <div id="keyboard" hidden role="group" aria-label="Hackpad keyboard"></div>
+    <div id="retryBox" hidden><span id="problem" role="alert"></span> <button id="retry">Retry</button></div>
+  </div>
+  </div>
+</dialog>
+<dialog id="board" aria-labelledby="boardTitle">
+  <button class="close" aria-label="Close standings" data-close>×</button>
+  <small>WINTERFEST / LIVE STANDINGS</small>
+  <h2 id="boardTitle">Leaderboards</h2>
+  <p id="boardInfo"></p>
+  <h3>Factions <span>Net winnings</span></h3>
+  <div id="teams"></div>
+  <h3>All players <span>Balance</span></h3>
+  <div id="players"></div>
+</dialog>
+<dialog id="resetDialog" aria-labelledby="resetTitle" aria-describedby="resetNote">
+  <small>PRACTICE</small>
+  <h2 id="resetTitle">Reset all machines?</h2>
+  <p id="resetNote">Your balance will return to 1,000 credits. You’ll lose all practice tokens and start each machine at level one. This can’t be undone.</p>
+  <p id="resetError" role="alert"></p>
+  <div class="actions"><button id="cancelReset" autofocus>Cancel</button><button id="confirmReset" class="gold">Reset practice</button></div>
+</dialog>
+<dialog id="exit" aria-labelledby="exitTitle">
+  <h2 id="exitTitle">Leave the floor?</h2><p id="exitNote"></p>
+  <div class="actions"><button data-close>Stay</button><button class="gold" id="logout">Leave</button></div>
+</dialog>
+<audio id="bell" preload="auto" src="/bell.oga"></audio>
+<audio id="complete" preload="auto" src="/complete.oga"></audio>
+<script type="module" src="/game.js"></script>
+</body>
+</html>
