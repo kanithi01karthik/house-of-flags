@@ -75,6 +75,8 @@ The server listens on loopback. For an event, use an HTTPS reverse proxy, regist
 
 ## Development
 
+Start with the [game development bible](bible/README.md) for the core loop, puzzle rules, floor layouts, guest voices and playtest checklist.
+
 The browser uses Canvas 2D, an optional WebGL CRT effect, Web Audio and native HTML controls. [game.js](game.js) defines the puzzles and payouts. [server.js](server.js) handles sessions, saves and rankings. [public/game.js](public/game.js) handles input and the game loop.
 
 Run `npm test` for the game rules, in-memory server, SQLite, movement and reel checks. For the optional simulated playthroughs, run the following from the project root.
